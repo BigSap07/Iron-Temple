@@ -7,12 +7,11 @@
 <meta name="description" content="A training facility built for serious athletes. Join the waitlist.">
 <link rel="icon" href="logo.png">
 
-<!-- Social share preview. [Owner: once live, set og:url to your real domain, e.g. https://irontemple.be] -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Iron Temple. Opening soon.">
 <meta property="og:description" content="A training facility built for serious athletes. Join the waitlist.">
-<meta property="og:image" content="logo.png">
-<meta property="og:url" content="[Owner: https://irontemple.be]">
+<meta property="og:image" content="https://irontemple.be/logo.png">
+<meta property="og:url" content="https://irontemple.be">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Iron Temple. Opening soon.">
 <meta name="twitter:description" content="A training facility built for serious athletes. Join the waitlist.">
@@ -51,19 +50,14 @@
     flex-direction: column;
   }
 
-  /* Atmosphere: pure CSS, no image dependency.
-     [Owner: to use a photo instead, add a dark equipment shot to the repo as
-     atmosphere.jpg and uncomment the background-image line below.] */
   .backdrop {
     position: fixed;
     inset: 0;
     z-index: 0;
-    /* background-image: url('atmosphere.jpg'); background-size: cover; background-position: center 42%; opacity: 0.22; filter: grayscale(100%); */
     background:
       radial-gradient(ellipse 120% 90% at 50% 36%, #1A1A1A 0%, #0A0A0A 48%, #000 100%);
     pointer-events: none;
   }
-  /* Fine grain so the black reads as material, not a void */
   .backdrop::after {
     content: '';
     position: absolute;
@@ -73,7 +67,6 @@
     mix-blend-mode: screen;
   }
 
-  /* Cinematic vertical structure: label top, content centre, credit bottom */
   main {
     position: relative;
     z-index: 1;
@@ -103,7 +96,6 @@
     .fade { animation: none; opacity: 1; transform: none; }
   }
 
-  /* Wordmark text at top, flanked by two brass hairlines */
   .wordmark {
     display: flex;
     align-items: center;
@@ -112,7 +104,7 @@
     font-weight: 500;
     font-size: 0.95rem;
     letter-spacing: 0.5em;
-    text-indent: 0.5em; /* optically recentre tracked uppercase */
+    text-indent: 0.5em;
     text-transform: uppercase;
     color: var(--text);
   }
@@ -154,7 +146,6 @@
     display: block;
     filter: drop-shadow(0 0 60px rgba(232, 232, 232, 0.07));
   }
-  /* Periodic light sweep across the steel, masked to the mark itself */
   .logo-wrap::after {
     content: '';
     position: absolute;
@@ -191,7 +182,6 @@
     margin-bottom: clamp(2.5rem, 6vh, 4rem);
   }
 
-  /* Form */
   .waitlist {
     width: 100%;
     max-width: 460px;
@@ -247,7 +237,6 @@
     cursor: pointer;
     transition: background 0.2s ease;
     white-space: nowrap;
-    /* Chamfered corner, same cut as the monogram */
     clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
   }
   button:hover { background: var(--brass-bright); }
@@ -276,7 +265,6 @@
     color: var(--text-faint);
     text-align: center;
   }
-  /* Honeypot: visually and aurally hidden, but not display:none (bots skip those) */
   .hp {
     position: absolute;
     left: -9999px;
@@ -298,7 +286,6 @@
   }
   .consent a { color: var(--text-dim); }
 
-  /* Brand marquee */
   .brands {
     width: 100%;
     max-width: 900px;
@@ -371,7 +358,6 @@
     }
   }
 
-  /* Footer: true three-column symmetry */
   footer {
     position: relative;
     z-index: 1;
@@ -455,7 +441,6 @@
         <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" spellcheck="false">
         <button type="button" id="join-btn">Join the waitlist</button>
       </div>
-      <!-- Honeypot: hidden from humans, bots fill it and get silently rejected -->
       <input type="text" id="company" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
       <p class="microcopy">No spam. One email when the doors open.</p>
@@ -467,7 +452,6 @@
     <p class="brands-label">Equipped by</p>
     <div class="brands-viewport">
       <div class="brands-track" aria-hidden="true">
-        <!-- Set 1 -->
         <span class="brand"><img src="prime.png" alt="Prime" onerror="this.outerHTML=this.alt"></span>
         <span class="brand"><img src="nautilus.png" alt="Nautilus" onerror="this.outerHTML=this.alt"></span>
         <span class="brand"><img class="xtall" src="newtech.png" alt="Newtech" onerror="this.outerHTML=this.alt"></span>
@@ -481,7 +465,6 @@
         <span class="brand"><img class="tall" src="glute-builder.png" alt="Glute Builder" onerror="this.outerHTML=this.alt"></span>
         <span class="brand"><img src="megamass.png" alt="MegaMass" onerror="this.outerHTML=this.alt"></span>
         <span class="brand"><img class="tall" src="hammer-strength.png" alt="Hammer Strength" onerror="this.outerHTML=this.alt"></span>
-        <!-- Set 2: exact duplicate, required for the seamless loop -->
         <span class="brand"><img src="prime.png" alt="Prime" onerror="this.outerHTML=this.alt"></span>
         <span class="brand"><img src="nautilus.png" alt="Nautilus" onerror="this.outerHTML=this.alt"></span>
         <span class="brand"><img class="xtall" src="newtech.png" alt="Newtech" onerror="this.outerHTML=this.alt"></span>
@@ -516,8 +499,7 @@
 </footer>
 
 <script>
-  // [Owner: replace these two constants with your Supabase project values]
-  const SUPABASE_URL = 'https://kvnfsoofioqqqsrquqay.supabase.co';        // e.g. https://xxxx.supabase.co
+  const SUPABASE_URL = 'https://kvnfsoofioqqqsrquqay.supabase.co';
   const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt2bmZzb29maW9xcXFzcnF1cWF5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODExNjIxOTUsImV4cCI6MjA5NjczODE5NX0.P-5mti5mv5jKkcJEukO0VW9Y3E0LFlnhlEXwAlc9BP4';
 
   const SOURCE = 'iron-temple-prelaunch';
@@ -536,8 +518,6 @@
   }
 
   async function submit() {
-    // Honeypot: real users never see or fill this. If it has a value, it's a bot.
-    // Show a fake success so the bot thinks it worked and moves on.
     if (document.getElementById('company').value !== '') {
       setMessage('You are on the list.', 'success');
       input.value = '';
