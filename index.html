@@ -306,14 +306,24 @@
     white-space: nowrap;
   }
   .brand img {
-    height: 28px;
-    max-width: 160px;
+    height: 26px;
+    max-width: 170px;
     width: auto;
     object-fit: contain;
-    opacity: 0.55;
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
   }
   .brand img.tall {
-    height: 48px;
+    height: 40px;
+  }
+  .brand img.xtall {
+    height: 52px;
+  }
+  .brands-track:hover .brand img {
+    opacity: 0.55;
+  }
+  .brand img:hover {
+    opacity: 1;
   }
   @keyframes marquee {
     to { transform: translateX(-50%); }
@@ -391,7 +401,6 @@
     </div>
 
     <p class="eyebrow fade fade-3">Opening soon</p>
-    <h1 class="fade fade-3">No circuits. No classes.<br>No compromise on equipment.</h1>
 
     <div class="waitlist fade fade-4">
       <label class="field-label" for="email">Email</label>
@@ -404,38 +413,38 @@
     </div>
   </div>
 
-  <div class="brands fade fade-4" aria-label="Equipped by Prime Fitness, Nautilus, Newtech, Panatta, Cybex, Gymleco, Atlantis, Arsenal Strength, TBJP x Granite, Citadel and Glute Builder">
+  <div class="brands fade fade-4" aria-label="Equipped by Prime, Nautilus, Newtech, Panatta, Cybex, Gymleco, Atlantis, Arsenal Strength, TBJP x Granite, Citadel, Glute Builder, MegaMass and Hammer Strength">
     <p class="brands-label">Equipped by</p>
     <div class="brands-viewport">
       <div class="brands-track" aria-hidden="true">
         <!-- Set 1 -->
-        <span class="brand"><img src="prime.png" alt="Prime Fitness" onerror="this.outerHTML=this.alt"></span>
+        <span class="brand"><img src="prime.png" alt="Prime" onerror="this.outerHTML=this.alt"></span>
         <span class="brand"><img src="nautilus.png" alt="Nautilus" onerror="this.outerHTML=this.alt"></span>
-        <span class="brand"><img class="tall" src="newtech.png" alt="Newtech" onerror="this.outerHTML=this.alt"></span>
+        <span class="brand"><img class="xtall" src="newtech.png" alt="Newtech" onerror="this.outerHTML=this.alt"></span>
         <span class="brand"><img src="panatta.png" alt="Panatta" onerror="this.outerHTML=this.alt"></span>
         <span class="brand"><img src="cybex.png" alt="Cybex" onerror="this.outerHTML=this.alt"></span>
-        <span class="brand"><img class="tall" src="gymleco.png" alt="Gymleco" onerror="this.outerHTML=this.alt"></span>
+        <span class="brand"><img src="gymleco.png" alt="Gymleco" onerror="this.outerHTML=this.alt"></span>
         <span class="brand"><img src="atlantis.png" alt="Atlantis" onerror="this.outerHTML=this.alt"></span>
-        <span class="brand"><img src="arsenal-strength.png" alt="Arsenal Strength" onerror="this.outerHTML=this.alt"></span>
-        <span class="brand"><img class="tall" src="tbjp-granite.png" alt="TBJP x Granite" onerror="this.outerHTML=this.alt"></span>
-        <span class="brand"><img class="tall" src="citadel.png" alt="Citadel" onerror="this.outerHTML=this.alt"></span>
-        <span class="brand"><img src="glute-builder.png" alt="Glute Builder" onerror="this.outerHTML=this.alt"></span>
-        <span class="brand"><img src="brand-12.png" alt="[Owner: brand 12]" onerror="this.outerHTML=this.alt"></span>
-        <span class="brand"><img src="brand-13.png" alt="[Owner: brand 13]" onerror="this.outerHTML=this.alt"></span>
+        <span class="brand"><img class="tall" src="arsenal-strength.png" alt="Arsenal Strength" onerror="this.outerHTML=this.alt"></span>
+        <span class="brand"><img src="tbjp-granite.png" alt="TBJP x Granite" onerror="this.outerHTML=this.alt"></span>
+        <span class="brand"><img class="xtall" src="citadel.png" alt="Citadel" onerror="this.outerHTML=this.alt"></span>
+        <span class="brand"><img class="tall" src="glute-builder.png" alt="Glute Builder" onerror="this.outerHTML=this.alt"></span>
+        <span class="brand"><img src="megamass.png" alt="MegaMass" onerror="this.outerHTML=this.alt"></span>
+        <span class="brand"><img class="tall" src="hammer-strength.png" alt="Hammer Strength" onerror="this.outerHTML=this.alt"></span>
         <!-- Set 2: exact duplicate, required for the seamless loop -->
-        <span class="brand"><img src="prime.png" alt="Prime Fitness" onerror="this.outerHTML=this.alt"></span>
+        <span class="brand"><img src="prime.png" alt="Prime" onerror="this.outerHTML=this.alt"></span>
         <span class="brand"><img src="nautilus.png" alt="Nautilus" onerror="this.outerHTML=this.alt"></span>
-        <span class="brand"><img class="tall" src="newtech.png" alt="Newtech" onerror="this.outerHTML=this.alt"></span>
+        <span class="brand"><img class="xtall" src="newtech.png" alt="Newtech" onerror="this.outerHTML=this.alt"></span>
         <span class="brand"><img src="panatta.png" alt="Panatta" onerror="this.outerHTML=this.alt"></span>
         <span class="brand"><img src="cybex.png" alt="Cybex" onerror="this.outerHTML=this.alt"></span>
-        <span class="brand"><img class="tall" src="gymleco.png" alt="Gymleco" onerror="this.outerHTML=this.alt"></span>
+        <span class="brand"><img src="gymleco.png" alt="Gymleco" onerror="this.outerHTML=this.alt"></span>
         <span class="brand"><img src="atlantis.png" alt="Atlantis" onerror="this.outerHTML=this.alt"></span>
-        <span class="brand"><img src="arsenal-strength.png" alt="Arsenal Strength" onerror="this.outerHTML=this.alt"></span>
-        <span class="brand"><img class="tall" src="tbjp-granite.png" alt="TBJP x Granite" onerror="this.outerHTML=this.alt"></span>
-        <span class="brand"><img class="tall" src="citadel.png" alt="Citadel" onerror="this.outerHTML=this.alt"></span>
-        <span class="brand"><img src="glute-builder.png" alt="Glute Builder" onerror="this.outerHTML=this.alt"></span>
-        <span class="brand"><img src="brand-12.png" alt="[Owner: brand 12]" onerror="this.outerHTML=this.alt"></span>
-        <span class="brand"><img src="brand-13.png" alt="[Owner: brand 13]" onerror="this.outerHTML=this.alt"></span>
+        <span class="brand"><img class="tall" src="arsenal-strength.png" alt="Arsenal Strength" onerror="this.outerHTML=this.alt"></span>
+        <span class="brand"><img src="tbjp-granite.png" alt="TBJP x Granite" onerror="this.outerHTML=this.alt"></span>
+        <span class="brand"><img class="xtall" src="citadel.png" alt="Citadel" onerror="this.outerHTML=this.alt"></span>
+        <span class="brand"><img class="tall" src="glute-builder.png" alt="Glute Builder" onerror="this.outerHTML=this.alt"></span>
+        <span class="brand"><img src="megamass.png" alt="MegaMass" onerror="this.outerHTML=this.alt"></span>
+        <span class="brand"><img class="tall" src="hammer-strength.png" alt="Hammer Strength" onerror="this.outerHTML=this.alt"></span>
       </div>
     </div>
   </div>
