@@ -6,6 +6,18 @@
 <title>Iron Temple. Opening soon.</title>
 <meta name="description" content="A training facility built for serious athletes. Join the waitlist.">
 <link rel="icon" href="logo.png">
+
+<!-- Social share preview. [Owner: once live, set og:url to your real domain, e.g. https://irontemple.be] -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Iron Temple. Opening soon.">
+<meta property="og:description" content="A training facility built for serious athletes. Join the waitlist.">
+<meta property="og:image" content="logo.png">
+<meta property="og:url" content="[Owner: https://irontemple.be]">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Iron Temple. Opening soon.">
+<meta name="twitter:description" content="A training facility built for serious athletes. Join the waitlist.">
+<meta name="twitter:image" content="logo.png">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -264,6 +276,27 @@
     color: var(--text-faint);
     text-align: center;
   }
+  /* Honeypot: visually and aurally hidden, but not display:none (bots skip those) */
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .consent {
+    margin-top: 1.4rem;
+    font-size: 0.68rem;
+    line-height: 1.6;
+    color: var(--text-faint);
+    opacity: 0.7;
+    text-align: center;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .consent a { color: var(--text-dim); }
 
   /* Brand marquee */
   .brands {
@@ -364,10 +397,23 @@
   footer .links {
     justify-self: end;
     display: flex;
-    gap: 1.4rem;
+    gap: clamp(1.4rem, 4vw, 2.5rem);
+  }
+  footer .link-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    text-align: right;
+  }
+  footer .link-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    opacity: 0.7;
   }
   footer a {
-    color: var(--text-faint);
+    color: var(--text-dim);
     text-decoration: none;
   }
   footer a:hover { color: var(--text-dim); }
@@ -385,6 +431,7 @@
       row-gap: 0.8rem;
     }
     footer img, footer .links { justify-self: center; }
+    footer .link-item { text-align: center; }
   }
 </style>
 </head>
@@ -408,8 +455,11 @@
         <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" spellcheck="false">
         <button type="button" id="join-btn">Join the waitlist</button>
       </div>
+      <!-- Honeypot: hidden from humans, bots fill it and get silently rejected -->
+      <input type="text" id="company" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
       <p class="microcopy">No spam. One email when the doors open.</p>
+      <p class="consent">By joining you agree we store your email to notify you at launch. Nothing else, no sharing. Contact info@irontemple.be to be removed.</p>
     </div>
   </div>
 
@@ -454,15 +504,21 @@
   <img src="logo.png" alt="" aria-hidden="true">
   <span class="credit">Built by Louis Bartholomeus</span>
   <span class="links">
-    <a href="mailto:info@irontemple.be">info@irontemple.be</a>
-    <a href="https://www.instagram.com/irontemple.be" target="_blank" rel="noopener">@irontemple.be</a>
+    <span class="link-item">
+      <span class="link-label">Contact</span>
+      <a href="mailto:info@irontemple.be">info@irontemple.be</a>
+    </span>
+    <span class="link-item">
+      <span class="link-label">Instagram</span>
+      <a href="https://www.instagram.com/irontemple.be" target="_blank" rel="noopener">@irontemple.be</a>
+    </span>
   </span>
 </footer>
 
 <script>
   // [Owner: replace these two constants with your Supabase project values]
-  const SUPABASE_URL = '[Owner: SUPABASE_URL]';        // e.g. https://xxxx.supabase.co
-  const SUPABASE_ANON_KEY = '[Owner: SUPABASE_ANON_KEY]';
+  const SUPABASE_URL = 'https://kvnfsoofioqqqsrquqay.supabase.co';        // e.g. https://xxxx.supabase.co
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt2bmZzb29maW9xcXFzcnF1cWF5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODExNjIxOTUsImV4cCI6MjA5NjczODE5NX0.P-5mti5mv5jKkcJEukO0VW9Y3E0LFlnhlEXwAlc9BP4';
 
   const SOURCE = 'iron-temple-prelaunch';
 
@@ -480,6 +536,14 @@
   }
 
   async function submit() {
+    // Honeypot: real users never see or fill this. If it has a value, it's a bot.
+    // Show a fake success so the bot thinks it worked and moves on.
+    if (document.getElementById('company').value !== '') {
+      setMessage('You are on the list.', 'success');
+      input.value = '';
+      return;
+    }
+
     const email = input.value.trim().toLowerCase();
 
     if (!isValidEmail(email)) {
