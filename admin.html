@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iron Temple — Waitlist</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000; --surface: #0A0A0A; --text: #E8E8E8;
+    --dim: rgba(232,232,232,.55); --faint: rgba(232,232,232,.32);
+    --brass: #8B7355; --brass-bright: #A68A6B; --hairline: rgba(232,232,232,.12);
+    --err: #C97B6B; --ok: #A68A6B;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased;
+    min-height: 100vh; min-height: 100dvh;
+    padding: clamp(1.5rem, 5vw, 4rem);
+  }
+  h1 {
+    font-family: 'Oswald', sans-serif; font-weight: 500;
+    text-transform: uppercase; letter-spacing: .12em;
+    font-size: 1.2rem; margin-bottom: .3rem;
+  }
+  .sub { font-size: .8rem; color: var(--dim); margin-bottom: 2rem; }
+
+  /* Login card */
+  .card { max-width: 420px; }
+  label {
+    display: block; font-size: .72rem; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--dim); margin-bottom: .6rem;
+  }
+  input[type="email"] {
+    width: 100%; background: var(--surface); border: 1px solid var(--hairline);
+    color: var(--text); font-family: 'Inter', sans-serif; font-size: .95rem;
+    padding: .9rem 1.1rem; outline: none; transition: border-color .2s;
+  }
+  input[type="email"]:focus { border-color: var(--brass); }
+  button {
+    background: var(--brass); color: #000; border: none;
+    font-family: 'Oswald', sans-serif; font-weight: 500; font-size: .8rem;
+    letter-spacing: .16em; text-transform: uppercase; padding: .9rem 1.6rem;
+    cursor: pointer; transition: background .2s; margin-top: 1rem;
+  }
+  button:hover { background: var(--brass-bright); }
+  button:disabled { opacity: .5; cursor: default; }
+  button.ghost {
+    background: transparent; color: var(--dim);
+    border: 1px solid var(--hairline); margin: 0;
+  }
+  button.ghost:hover { color: var(--text); border-color: var(--brass); }
+  .msg { margin-top: 1rem; font-size: .85rem; min-height: 1.2rem; color: var(--dim); }
+  .msg.error { color: var(--err); }
+  .msg.ok { color: var(--ok); }
+
+  /* List view */
+  .topbar {
+    display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem;
+  }
+  .count {
+    font-family: 'Oswald', sans-serif; font-size: 2.4rem; font-weight: 500;
+    line-height: 1;
+  }
+  .count span { font-size: .8rem; color: var(--dim); letter-spacing: .14em;
+    text-transform: uppercase; display: block; margin-top: .3rem; font-family: 'Inter'; }
+  .actions { display: flex; gap: .8rem; }
+  table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  th {
+    text-align: left; font-size: .68rem; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--faint); font-weight: 500;
+    padding: .7rem 1rem; border-bottom: 1px solid var(--hairline);
+  }
+  td { padding: .7rem 1rem; border-bottom: 1px solid rgba(232,232,232,.06); }
+  td.mono { font-family: 'JetBrains Mono', monospace; color: var(--dim); font-size: .8rem; }
+  tr:hover td { background: rgba(232,232,232,.02); }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login" class="card">
+  <h1>Waitlist</h1>
+  <p class="sub">Enter your email to get a one-tap login link.</p>
+  <label for="email">Email</label>
+  <input type="email" id="email" placeholder="you@example.com" autocomplete="email">
+  <br>
+  <button id="send-btn">Send login link</button>
+  <p class="msg" id="login-msg"></p>
+</div>
+
+<!-- LIST -->
+<div id="list" class="hidden">
+  <div class="topbar">
+    <div>
+      <div class="count" id="count">—<span>signups</span></div>
+    </div>
+    <div class="actions">
+      <button class="ghost" id="csv-btn">Download CSV</button>
+      <button class="ghost" id="signout-btn">Sign out</button>
+    </div>
+  </div>
+  <p class="msg" id="list-msg"></p>
+  <table>
+    <thead><tr><th>Email</th><th>Source</th><th>Signed up</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  // [Owner: same two values as index.html — anon key is safe here, RLS protects the data]
+  const SUPABASE_URL = '[Owner: SUPABASE_URL]';
+  const SUPABASE_ANON_KEY = '[Owner: SUPABASE_ANON_KEY]';
+
+  const client = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  const $ = (id) => document.getElementById(id);
+  const loginView = $('login'), listView = $('list');
+
+  function show(view) {
+    loginView.classList.toggle('hidden', view !== 'login');
+    listView.classList.toggle('hidden', view !== 'list');
+  }
+  function setMsg(el, text, type) {
+    el.textContent = text;
+    el.className = 'msg' + (type ? ' ' + type : '');
+  }
+
+  // Send magic link
+  $('send-btn').addEventListener('click', async () => {
+    const email = $('email').value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      setMsg($('login-msg'), 'Enter a valid email address.', 'error');
+      return;
+    }
+    $('send-btn').disabled = true;
+    setMsg($('login-msg'), '');
+    const redirect = window.location.origin + window.location.pathname;
+    const { error } = await client.auth.signInWithOtp({
+      email,
+      options: { emailRedirectTo: redirect }
+    });
+    $('send-btn').disabled = false;
+    if (error) {
+      setMsg($('login-msg'), 'Could not send link. Try again.', 'error');
+    } else {
+      setMsg($('login-msg'), 'Check your inbox for the login link.', 'ok');
+    }
+  });
+
+  $('signout-btn').addEventListener('click', async () => {
+    await client.auth.signOut();
+    show('login');
+  });
+
+  // Load the list
+  let currentRows = [];
+  async function loadList() {
+    setMsg($('list-msg'), '');
+    const { data, error } = await client
+      .from('waitlist')
+      .select('email, source, created_at')
+      .order('created_at', { ascending: false });
+    if (error) {
+      setMsg($('list-msg'), 'Could not load the list. Your account may not have access.', 'error');
+      $('count').firstChild.textContent = '0';
+      return;
+    }
+    currentRows = data || [];
+    $('count').firstChild.textContent = currentRows.length;
+    const tbody = $('rows');
+    tbody.innerHTML = '';
+    currentRows.forEach(r => {
+      const tr = document.createElement('tr');
+      const d = new Date(r.created_at);
+      const date = d.toLocaleDateString('en-GB') + ' ' +
+        d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+      tr.innerHTML =
+        '<td>' + escapeHtml(r.email) + '</td>' +
+        '<td class="mono">' + escapeHtml(r.source || '') + '</td>' +
+        '<td class="mono">' + date + '</td>';
+      tbody.appendChild(tr);
+    });
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c =>
+      ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  }
+
+  // CSV export
+  $('csv-btn').addEventListener('click', () => {
+    if (!currentRows.length) return;
+    const esc = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+    const lines = ['email,source,created_at'];
+    currentRows.forEach(r => lines.push([r.email, r.source, r.created_at].map(esc).join(',')));
+    const blob = new Blob([lines.join('\n')], { type: 'text/csv' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'iron-temple-waitlist-' + new Date().toISOString().slice(0,10) + '.csv';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  // Auth state: the JS client auto-consumes the magic-link token from the URL
+  client.auth.onAuthStateChange((_event, session) => {
+    if (session) {
+      // clean tokens from the URL bar
+      history.replaceState(null, '', window.location.origin + window.location.pathname);
+      show('list');
+      loadList();
+    } else {
+      show('login');
+    }
+  });
+
+  // Initial check (in case a session already exists)
+  client.auth.getSession().then(({ data }) => {
+    if (data.session) { show('list'); loadList(); }
+    else { show('login'); }
+  });
+</script>
+</body>
+</html>
