@@ -464,7 +464,7 @@
         <button type="button" id="join-btn">Join the waitlist</button>
       </div>
       <!-- Honeypot: hidden from humans, bots fill it and get silently rejected -->
-      <input type="text" id="company" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="text" id="hp-check" name="hp_check" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
       <p class="microcopy">No spam. Only updates on the build, the presale and the opening.</p>
       <p class="consent">By joining you agree we store your first name and email to send you updates about the opening of Iron Temple. Nothing else, no sharing. Every email has an unsubscribe link, or contact info@irontemple.be to be removed.</p>
@@ -548,7 +548,7 @@
   async function submit() {
     // Honeypot: real users never see or fill this. If it has a value, it's a bot.
     // Show a fake success so the bot thinks it worked and moves on.
-    if (document.getElementById('company').value !== '') {
+    if (document.getElementById('hp-check').value !== '') {
       setMessage('You are on the list.', 'success');
       input.value = '';
       return;
