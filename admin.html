@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Iron Temple — Waitlist</title>
+<title>Iron Temple. Waitlist</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -100,7 +100,7 @@
 <div id="list" class="hidden">
   <div class="topbar">
     <div>
-      <div class="count" id="count">—<span>signups</span></div>
+      <div class="count" id="count">0<span>signups</span></div>
     </div>
     <div class="actions">
       <button class="ghost" id="csv-btn">Download CSV</button>
@@ -109,14 +109,14 @@
   </div>
   <p class="msg" id="list-msg"></p>
   <table>
-    <thead><tr><th>First name</th><th>Email</th><th>Source</th><th>Signed up</th></tr></thead>
+    <thead><tr><th>First name</th><th>Email</th><th>Lang</th><th>Source</th><th>Signed up</th></tr></thead>
     <tbody id="rows"></tbody>
   </table>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-  // [Owner: same two values as index.html — anon key is safe here, RLS protects the data]
+  // [Owner: same two values as index.html. The anon key is safe here, RLS protects the data]
   const SUPABASE_URL = 'https://kvnfsoofioqqqsrquqay.supabase.co';
   const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt2bmZzb29maW9xcXFzcnF1cWF5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODExNjIxOTUsImV4cCI6MjA5NjczODE5NX0.P-5mti5mv5jKkcJEukO0VW9Y3E0LFlnhlEXwAlc9BP4';
 
@@ -167,7 +167,7 @@
     setMsg($('list-msg'), '');
     const { data, error } = await client
       .from('waitlist')
-      .select('first_name, email, source, created_at')
+      .select('first_name, email, locale, source, created_at')
       .order('created_at', { ascending: false });
     if (error) {
       setMsg($('list-msg'), 'Could not load the list. Your account may not have access.', 'error');
@@ -186,6 +186,7 @@
       tr.innerHTML =
         '<td>' + escapeHtml(r.first_name || '') + '</td>' +
         '<td>' + escapeHtml(r.email) + '</td>' +
+        '<td class="mono">' + escapeHtml(r.locale || '') + '</td>' +
         '<td class="mono">' + escapeHtml(r.source || '') + '</td>' +
         '<td class="mono">' + date + '</td>';
       tbody.appendChild(tr);
@@ -201,8 +202,8 @@
   $('csv-btn').addEventListener('click', () => {
     if (!currentRows.length) return;
     const esc = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-    const lines = ['first_name,email,source,created_at'];
-    currentRows.forEach(r => lines.push([r.first_name, r.email, r.source, r.created_at].map(esc).join(',')));
+    const lines = ['first_name,email,locale,source,created_at'];
+    currentRows.forEach(r => lines.push([r.first_name, r.email, r.locale, r.source, r.created_at].map(esc).join(',')));
     const blob = new Blob([lines.join('\n')], { type: 'text/csv' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);

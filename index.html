@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Iron Temple. Opening soon.</title>
-<meta name="description" content="A training facility built for serious athletes. Join the waitlist.">
+<title>Iron Temple. Binnenkort open.</title>
+<meta name="description" content="Een hardcore bodybuilding gym. Zet je op de wachtlijst.">
 <link rel="icon" href="logo.png">
 
 <!-- Social share preview -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Iron Temple. Opening soon.">
-<meta property="og:description" content="A training facility built for serious athletes. Join the waitlist.">
+<meta property="og:title" content="Iron Temple. Binnenkort open.">
+<meta property="og:description" content="Een hardcore bodybuilding gym. Zet je op de wachtlijst.">
 <meta property="og:image" content="https://irontemple.be/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
 <meta property="og:url" content="https://irontemple.be">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Iron Temple. Opening soon.">
-<meta name="twitter:description" content="A training facility built for serious athletes. Join the waitlist.">
+<meta name="twitter:title" content="Iron Temple. Binnenkort open.">
+<meta name="twitter:description" content="Een hardcore bodybuilding gym. Zet je op de wachtlijst.">
 <meta name="twitter:image" content="https://irontemple.be/og.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -426,7 +426,42 @@
     outline-offset: 2px;
   }
 
+  /* Language toggle, top right. Overrides the global brass button style. */
+  .lang {
+    position: absolute;
+    top: clamp(2rem, 5vh, 3.5rem);
+    right: clamp(1.5rem, 4vw, 3rem);
+    z-index: 2;
+    display: flex;
+    gap: 0.9rem;
+  }
+  .lang button {
+    background: none;
+    clip-path: none;
+    padding: 0.2rem 0;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    color: var(--text-faint);
+    border-bottom: 1px solid transparent;
+  }
+  .lang button:hover { background: none; color: var(--text-dim); }
+  .lang button[aria-pressed="true"] {
+    color: var(--brass-bright);
+    border-bottom-color: var(--brass-hairline);
+  }
+
+  .presale {
+    max-width: 440px;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--text-dim);
+    margin-bottom: 1.8rem;
+    text-wrap: balance;
+  }
+
   @media (max-width: 540px) {
+    .lang { top: 0.9rem; right: 1.2rem; }
     .field-row { flex-direction: column; }
     button { padding: 0.95rem 1.6rem; }
     footer {
@@ -443,6 +478,12 @@
 
 <div class="backdrop" aria-hidden="true"></div>
 
+<nav class="lang fade fade-1" aria-label="Taal / Language / Langue">
+  <button type="button" data-lang="nl" lang="nl" aria-pressed="true">NL</button>
+  <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+  <button type="button" data-lang="fr" lang="fr" aria-pressed="false">FR</button>
+</nav>
+
 <main>
   <p class="wordmark fade fade-1">Iron Temple</p>
 
@@ -451,26 +492,27 @@
       <img class="logo" src="mark.png" alt="Iron Temple monogram" width="740" height="623">
     </div>
 
-    <p class="eyebrow fade fade-3">Opening soon</p>
+    <p class="eyebrow fade fade-3" data-i18n="eyebrow">Binnenkort open</p>
+    <p class="presale fade fade-3" data-i18n="presale">Er komt een presale, met een beperkt aantal plaatsen. Wie op de wachtlijst staat, is als eerste aan de beurt.</p>
 
     <div class="waitlist fade fade-4">
-      <label class="field-label" for="first-name">First name</label>
+      <label class="field-label" for="first-name" data-i18n="nameLabel">Voornaam</label>
       <div class="field-row">
-        <input type="text" id="first-name" name="first_name" class="name-input" placeholder="Your first name" autocomplete="given-name" maxlength="50" spellcheck="false">
+        <input type="text" id="first-name" name="first_name" class="name-input" placeholder="Je voornaam" data-i18n-ph="namePh" autocomplete="given-name" maxlength="50" spellcheck="false">
       </div>
-      <label class="field-label" for="email">Email</label>
+      <label class="field-label" for="email" data-i18n="emailLabel">E-mail</label>
       <div class="field-row">
-        <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" spellcheck="false">
-        <button type="button" id="join-btn">Join the waitlist</button>
+        <input type="email" id="email" name="email" placeholder="naam@voorbeeld.be" data-i18n-ph="emailPh" autocomplete="email" inputmode="email" spellcheck="false">
+        <button type="button" id="join-btn" data-i18n="button">Zet me op de lijst</button>
       </div>
       <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
-      <p class="microcopy">No spam. Only updates on the build, the presale and the opening.</p>
-      <p class="consent">By joining you agree we store your first name and email to send you updates about the opening of Iron Temple. Nothing else, no sharing. Every email has an unsubscribe link, or contact info@irontemple.be to be removed.</p>
+      <p class="microcopy" data-i18n="micro">Geen spam. Enkel updates over de verbouwing, de presale en de opening.</p>
+      <p class="consent" data-i18n="consent">Als je je inschrijft, bewaren we je voornaam en e-mailadres om je updates te sturen over de opening van Iron Temple. Meer niet, en we delen niets. Elke mail heeft een uitschrijflink, of mail naar info@irontemple.be en we halen je eraf.</p>
     </div>
   </div>
 
   <div class="brands fade fade-4" aria-label="Equipped by Prime, Nautilus, Newtech, Panatta, Cybex, Gymleco, Atlantis, Arsenal Strength, TBJP x Granite, Citadel, Glute Builder, MegaMass and Hammer Strength">
-    <p class="brands-label">Equipped by</p>
+    <p class="brands-label" data-i18n="brands">Machines van</p>
     <div class="brands-viewport">
       <div class="brands-track" aria-hidden="true">
         <!-- Set 1 -->
@@ -508,7 +550,7 @@
 
 <footer>
   <img src="logo.png" alt="" aria-hidden="true">
-  <span class="credit">Built by Louis Bartholomeus</span>
+  <span class="credit" data-i18n="credit">Gebouwd door Louis Bartholomeus</span>
   <span class="links">
     <span class="link-item">
       <span class="link-label">Contact</span>
@@ -535,6 +577,109 @@
   const msg = document.getElementById('form-message');
   const LOADED_AT = Date.now();
 
+  // Copy per language. Written per language, not translated word for word.
+  // No pricing here until it is final.
+  const STRINGS = {
+    nl: {
+      title: 'Iron Temple. Binnenkort open.',
+      eyebrow: 'Binnenkort open',
+      presale: 'Er komt een presale, met een beperkt aantal plaatsen. Wie op de wachtlijst staat, is als eerste aan de beurt.',
+      nameLabel: 'Voornaam', namePh: 'Je voornaam',
+      emailLabel: 'E-mail', emailPh: 'naam@voorbeeld.be',
+      button: 'Zet me op de lijst',
+      micro: 'Geen spam. Enkel updates over de verbouwing, de presale en de opening.',
+      consent: 'Als je je inschrijft, bewaren we je voornaam en e-mailadres om je updates te sturen over de opening van Iron Temple. Meer niet, en we delen niets. Elke mail heeft een uitschrijflink, of mail naar info@irontemple.be en we halen je eraf.',
+      brands: 'Machines van',
+      credit: 'Gebouwd door Louis Bartholomeus',
+      ok: function (n) { return 'Je staat op de lijst, ' + n + '.'; },
+      okPlain: 'Je staat op de lijst.',
+      dup: 'Dit e-mailadres staat al op de lijst.',
+      noName: 'Vul je voornaam in.',
+      badEmail: 'Dat e-mailadres klopt niet.',
+      fail: 'Er liep iets mis. Probeer het zo nog eens.',
+      offline: 'Geen verbinding. Check je internet en probeer opnieuw.'
+    },
+    en: {
+      title: 'Iron Temple. Opening soon.',
+      eyebrow: 'Opening soon',
+      presale: 'There will be a presale, with a limited number of places. People on the waitlist get first access.',
+      nameLabel: 'First name', namePh: 'Your first name',
+      emailLabel: 'Email', emailPh: 'you@example.com',
+      button: 'Join the waitlist',
+      micro: 'No spam. Only updates on the build, the presale and the opening.',
+      consent: 'By joining, you agree we store your first name and email to send you updates about the opening of Iron Temple. Nothing else, no sharing. Every email has an unsubscribe link, or contact info@irontemple.be to be removed.',
+      brands: 'Equipped by',
+      credit: 'Built by Louis Bartholomeus',
+      ok: function (n) { return 'You are on the list, ' + n + '.'; },
+      okPlain: 'You are on the list.',
+      dup: 'This email is already on the list.',
+      noName: 'Enter your first name.',
+      badEmail: 'Enter a valid email address.',
+      fail: 'Something went wrong. Try again in a moment.',
+      offline: 'No connection. Check your network and try again.'
+    },
+    fr: {
+      title: 'Iron Temple. Ouverture prochaine.',
+      eyebrow: 'Ouverture prochaine',
+      presale: 'Une prévente arrive, avec un nombre de places limité. Les inscrits sur la liste d\'attente passent en premier.',
+      nameLabel: 'Prénom', namePh: 'Ton prénom',
+      emailLabel: 'E-mail', emailPh: 'nom@exemple.be',
+      button: 'Rejoindre la liste',
+      micro: 'Pas de spam. Juste des nouvelles des travaux, de la prévente et de l\'ouverture.',
+      consent: 'En t\'inscrivant, tu acceptes que nous gardions ton prénom et ton adresse e-mail pour t\'envoyer des nouvelles de l\'ouverture d\'Iron Temple. Rien d\'autre, aucun partage. Chaque e-mail contient un lien de désinscription, ou écris à info@irontemple.be pour être retiré de la liste.',
+      brands: 'Équipée par',
+      credit: 'Construite par Louis Bartholomeus',
+      ok: function (n) { return 'C\'est noté, ' + n + '. Tu es sur la liste.'; },
+      okPlain: 'C\'est noté. Tu es sur la liste.',
+      dup: 'Cette adresse est déjà sur la liste.',
+      noName: 'Indique ton prénom.',
+      badEmail: 'Cette adresse e-mail n\'est pas valide.',
+      fail: 'Un souci est survenu. Réessaie dans un instant.',
+      offline: 'Pas de connexion. Vérifie ton réseau et réessaie.'
+    }
+  };
+  const LANGS = Object.keys(STRINGS);
+
+  function pickLang() {
+    const fromUrl = new URLSearchParams(location.search).get('lang');
+    if (LANGS.includes(fromUrl)) return fromUrl;
+    try {
+      const saved = localStorage.getItem('it-lang');
+      if (LANGS.includes(saved)) return saved;
+    } catch (e) {}
+    const browser = (navigator.languages || [navigator.language || ''])
+      .map(function (l) { return String(l).slice(0, 2).toLowerCase(); })
+      .find(function (l) { return LANGS.includes(l); });
+    return browser || 'nl';
+  }
+
+  let lang = pickLang();
+  let T = STRINGS[lang];
+
+  function applyLang(next, remember) {
+    lang = next;
+    T = STRINGS[lang];
+    document.documentElement.lang = lang;
+    document.title = T.title;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      el.textContent = T[el.dataset.i18n];
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(function (el) {
+      el.placeholder = T[el.dataset.i18nPh];
+    });
+    document.querySelectorAll('.lang button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+    });
+    setMessage('');
+    if (remember) {
+      try { localStorage.setItem('it-lang', lang); } catch (e) {}
+    }
+  }
+
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () { applyLang(b.dataset.lang, true); });
+  });
+
   function setMessage(text, type) {
     msg.textContent = text;
     msg.className = 'form-message' + (type ? ' ' + type : '');
@@ -549,7 +694,7 @@
     // A faster submit is a bot; show a fake success so it moves on.
     // (Replaces the hidden-field honeypot, which browser autofill kept filling.)
     if (Date.now() - LOADED_AT < 2000) {
-      setMessage('You are on the list.', 'success');
+      setMessage(T.okPlain, 'success');
       input.value = '';
       return;
     }
@@ -558,13 +703,13 @@
     const firstName = nameInput.value.trim().replace(/\s+/g, ' ');
 
     if (firstName.length < 1) {
-      setMessage('Enter your first name.', 'error');
+      setMessage(T.noName, 'error');
       nameInput.focus();
       return;
     }
 
     if (!isValidEmail(email)) {
-      setMessage('Enter a valid email address.', 'error');
+      setMessage(T.badEmail, 'error');
       input.focus();
       return;
     }
@@ -581,25 +726,26 @@
           'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
           'Prefer': 'return=minimal'
         },
-        body: JSON.stringify({ email: email, first_name: firstName, source: SOURCE })
+        body: JSON.stringify({ email: email, first_name: firstName, locale: lang, source: SOURCE })
       });
 
       if (res.status === 201) {
-        setMessage('You are on the list, ' + firstName + '.', 'success');
+        setMessage(T.ok(firstName), 'success');
         input.value = '';
         nameInput.value = '';
       } else if (res.status === 409) {
-        setMessage('This email is already on the list.', 'success');
+        setMessage(T.dup, 'success');
       } else {
-        setMessage('Something went wrong. Try again in a moment.', 'error');
+        setMessage(T.fail, 'error');
       }
     } catch (err) {
-      setMessage('No connection. Check your network and try again.', 'error');
+      setMessage(T.offline, 'error');
     } finally {
       btn.disabled = false;
     }
   }
 
+  applyLang(lang, false);
   btn.addEventListener('click', submit);
   [input, nameInput].forEach(function (el) {
     el.addEventListener('keydown', function (e) {
