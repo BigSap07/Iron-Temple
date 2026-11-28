@@ -1,221 +1,436 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Iron Temple. Waitlist</title>
+<title>Iron Temple. Wachtlijst</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #000; --surface: #0A0A0A; --text: #E8E8E8;
-    --dim: rgba(232,232,232,.55); --faint: rgba(232,232,232,.32);
-    --brass: #8B7355; --brass-bright: #A68A6B; --hairline: rgba(232,232,232,.12);
-    --err: #C97B6B; --ok: #A68A6B;
+    --dim: rgba(232,232,232,.6); --faint: rgba(232,232,232,.34);
+    --brass: #8B7355; --brass-bright: #A68A6B; --brass-line: rgba(139,115,85,.55);
+    --hairline: rgba(232,232,232,.12); --rule: rgba(232,232,232,.07); --err: #C97B6B;
   }
-  * { margin:0; padding:0; box-sizing:border-box; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     background: var(--bg); color: var(--text);
     font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased;
     min-height: 100vh; min-height: 100dvh;
-    padding: clamp(1.5rem, 5vw, 4rem);
   }
-  h1 {
-    font-family: 'Oswald', sans-serif; font-weight: 500;
-    text-transform: uppercase; letter-spacing: .12em;
-    font-size: 1.2rem; margin-bottom: .3rem;
-  }
-  .sub { font-size: .8rem; color: var(--dim); margin-bottom: 2rem; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: clamp(1.25rem, 4vw, 3rem); }
+  .hidden { display: none !important; }
 
-  /* Login card */
-  .card { max-width: 420px; }
-  label {
-    display: block; font-size: .72rem; letter-spacing: .14em;
-    text-transform: uppercase; color: var(--dim); margin-bottom: .6rem;
+  /* Header: wordmark between hairlines, like the site */
+  header { display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding-bottom: 1.2rem; border-bottom: 1px solid var(--hairline); margin-bottom: 2.4rem; }
+  .brand { display: flex; align-items: center; gap: .8rem; }
+  .brand img { height: 28px; width: auto; }
+  .brand h1 { font-family: 'Oswald', sans-serif; font-weight: 500; font-size: .95rem;
+    letter-spacing: .4em; text-transform: uppercase; }
+  .brand small { font-family: 'Oswald', sans-serif; font-size: .78rem; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--faint); margin-left: .2rem; }
+
+  /* Controls */
+  button { font: inherit; background: none; border: none; color: inherit; cursor: pointer; }
+  .link { color: var(--dim); font-size: .82rem; padding: .3rem 0; border-bottom: 1px solid transparent; }
+  .link:hover { color: var(--text); border-bottom-color: var(--hairline); }
+  .primary {
+    background: var(--brass); color: #000; font-family: 'Oswald', sans-serif; font-weight: 500;
+    font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; padding: .85rem 1.5rem;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
   }
-  input[type="email"] {
-    width: 100%; background: var(--surface); border: 1px solid var(--hairline);
-    color: var(--text); font-family: 'Inter', sans-serif; font-size: .95rem;
-    padding: .9rem 1.1rem; outline: none; transition: border-color .2s;
+  .primary:hover { background: var(--brass-bright); }
+  button:disabled { opacity: .45; cursor: default; }
+  button:focus-visible, input:focus-visible { outline: 1px solid var(--brass-bright); outline-offset: 3px; }
+
+  /* Login */
+  .login { max-width: 380px; margin: 14vh auto 0; }
+  .login img { width: 72px; margin-bottom: 2rem; }
+  .login h2 { font-family: 'Oswald', sans-serif; font-weight: 500; letter-spacing: .3em;
+    text-transform: uppercase; font-size: 1rem; margin-bottom: .7rem; }
+  .login p.sub { color: var(--dim); font-size: .88rem; line-height: 1.6; margin-bottom: 1.8rem; }
+  .login input { width: 100%; margin-bottom: 1rem; }
+
+  input[type="email"], input[type="search"] {
+    background: var(--surface); border: 1px solid var(--hairline); color: var(--text);
+    font-family: 'Inter', sans-serif; font-size: .92rem; padding: .8rem .95rem; outline: none;
+    border-radius: 0; -webkit-appearance: none; appearance: none;
   }
-  input[type="email"]:focus { border-color: var(--brass); }
-  button {
-    background: var(--brass); color: #000; border: none;
-    font-family: 'Oswald', sans-serif; font-weight: 500; font-size: .8rem;
-    letter-spacing: .16em; text-transform: uppercase; padding: .9rem 1.6rem;
-    cursor: pointer; transition: background .2s; margin-top: 1rem;
-  }
-  button:hover { background: var(--brass-bright); }
-  button:disabled { opacity: .5; cursor: default; }
-  button.ghost {
-    background: transparent; color: var(--dim);
-    border: 1px solid var(--hairline); margin: 0;
-  }
-  button.ghost:hover { color: var(--text); border-color: var(--brass); }
+  input[type="email"]:focus, input[type="search"]:focus { border-color: var(--brass); }
+  input::placeholder { color: var(--faint); }
+
   .msg { margin-top: 1rem; font-size: .85rem; min-height: 1.2rem; color: var(--dim); }
   .msg.error { color: var(--err); }
-  .msg.ok { color: var(--ok); }
+  .msg.ok { color: var(--brass-bright); }
 
-  /* List view */
-  .topbar {
-    display: flex; flex-wrap: wrap; align-items: center;
-    justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem;
+  /* Numbers: one line, the total leads */
+  .figures { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1.2rem 3rem; margin-bottom: 2.6rem; }
+  .total .num { font-family: 'Oswald', sans-serif; font-weight: 400; font-size: 4.2rem; line-height: .9; }
+  .figure .num { font-family: 'Oswald', sans-serif; font-weight: 400; font-size: 1.6rem; line-height: 1; }
+  .lbl { font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--faint); margin-top: .55rem; }
+  .total .lbl { color: var(--brass-bright); }
+
+  /* Weekly bars on a single baseline */
+  .chart { margin-bottom: 2.6rem; }
+  .chart .lbl { margin: 0 0 1rem; }
+  .bars { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; align-items: end;
+    height: 70px; border-bottom: 1px solid var(--hairline); }
+  .bar { background: var(--brass); opacity: .75; min-height: 1px; }
+  .bar.zero { background: var(--hairline); opacity: 1; }
+  .bar:hover { opacity: 1; }
+  .bar-labels { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; margin-top: .5rem; }
+  .bar-labels span { font-size: .62rem; color: var(--faint); white-space: nowrap; }
+
+  /* Toolbar */
+  .toolbar { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; justify-content: space-between;
+    padding-bottom: 1rem; border-bottom: 1px solid var(--hairline); }
+  .filters { display: flex; flex-wrap: wrap; gap: .4rem 1.3rem; align-items: center; }
+  .filters input { width: 240px; margin-right: .4rem; }
+  .tab { color: var(--faint); font-size: .84rem; padding: .35rem 0; border-bottom: 1px solid transparent; }
+  .tab:hover { color: var(--dim); }
+  .tab[aria-pressed="true"] { color: var(--text); border-bottom-color: var(--brass); }
+  .actions { display: flex; flex-wrap: wrap; gap: 1.4rem; align-items: center; }
+
+  /* List */
+  .result-count { font-size: .76rem; color: var(--faint); margin: 1rem 0 .4rem; }
+  table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  th { text-align: left; font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--faint);
+    font-weight: 500; padding: .6rem .8rem .6rem 0; border-bottom: 1px solid var(--rule); }
+  td { padding: .8rem .8rem .8rem 0; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
+  td.noname { color: var(--faint); }
+  td.lang { color: var(--dim); font-size: .78rem; letter-spacing: .1em; }
+  td.lang .old { color: var(--faint); letter-spacing: 0; }
+  td.when { color: var(--dim); font-size: .82rem; white-space: nowrap; }
+  td.act { text-align: right; padding-right: 0; }
+  .copy { color: var(--faint); font-size: .78rem; }
+  .copy:hover { color: var(--brass-bright); }
+  .empty { color: var(--faint); padding: 2.5rem 0; font-size: .9rem; }
+
+  .help { margin-top: 2.6rem; padding-top: 1.2rem; border-top: 1px solid var(--hairline);
+    font-size: .8rem; line-height: 1.75; color: var(--faint); max-width: 640px; }
+  .help p + p { margin-top: .6rem; }
+  .help strong { color: var(--dim); font-weight: 500; }
+
+  .toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%);
+    background: var(--bg); border: 1px solid var(--hairline); color: var(--dim);
+    padding: .6rem 1rem; font-size: .82rem; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .toast.show { opacity: 1; }
+
+  @media (max-width: 760px) {
+    .brand small { display: none; }
+    header .actions { flex-wrap: nowrap; gap: 1.1rem; }
+    .total .num { font-size: 3.4rem; }
+    .figures { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 1.3rem 2.2rem; }
+    .figures .total { grid-column: 1 / -1; }
+    .toolbar .actions .primary { padding: .8rem 1.1rem; letter-spacing: .12em; }
+    .filters input { width: 100%; margin-right: 0; }
+    .toolbar .actions { width: 100%; justify-content: space-between; }
+    .bar-labels span:nth-child(odd) { visibility: hidden; }
+    thead { display: none; }
+    table, tbody, tr, td { display: block; }
+    tr { display: grid; grid-template-columns: 1fr auto; gap: .15rem 1rem; padding: .85rem 0; border-bottom: 1px solid var(--rule); }
+    td { border: none; padding: 0; }
+    td.lang { grid-column: 2; grid-row: 1; text-align: right; }
+    td.mail { grid-column: 1 / -1; color: var(--dim); font-size: .86rem; word-break: break-all; }
+    td.when { grid-column: 1 / -1; font-size: .76rem; color: var(--faint); }
+    td.act { display: none; }
   }
-  .count {
-    font-family: 'Oswald', sans-serif; font-size: 2.4rem; font-weight: 500;
-    line-height: 1;
-  }
-  .count span { font-size: .8rem; color: var(--dim); letter-spacing: .14em;
-    text-transform: uppercase; display: block; margin-top: .3rem; font-family: 'Inter'; }
-  .actions { display: flex; gap: .8rem; }
-  table { width: 100%; border-collapse: collapse; font-size: .88rem; }
-  th {
-    text-align: left; font-size: .68rem; letter-spacing: .12em;
-    text-transform: uppercase; color: var(--faint); font-weight: 500;
-    padding: .7rem 1rem; border-bottom: 1px solid var(--hairline);
-  }
-  td { padding: .7rem 1rem; border-bottom: 1px solid rgba(232,232,232,.06); }
-  td.mono { font-family: 'JetBrains Mono', monospace; color: var(--dim); font-size: .8rem; }
-  tr:hover td { background: rgba(232,232,232,.02); }
-  .hidden { display: none; }
 </style>
 </head>
 <body>
 
 <!-- LOGIN -->
-<div id="login" class="card">
-  <h1>Waitlist</h1>
-  <p class="sub">Enter your email to get a one-tap login link.</p>
-  <label for="email">Email</label>
-  <input type="email" id="email" placeholder="you@example.com" autocomplete="email">
-  <br>
-  <button id="send-btn">Send login link</button>
-  <p class="msg" id="login-msg"></p>
+<div id="login" class="wrap hidden">
+  <div class="login">
+    <img src="mark.png" alt="Iron Temple">
+    <h2>Wachtlijst</h2>
+    <p class="sub">Vul je e-mailadres in. Je krijgt een link om in te loggen, een wachtwoord heb je niet nodig.</p>
+    <input type="email" id="email" placeholder="jouw@e-mailadres.be" autocomplete="email" aria-label="E-mailadres">
+    <button class="primary" id="send-btn">Stuur loginlink</button>
+    <p class="msg" id="login-msg" role="status"></p>
+  </div>
 </div>
 
-<!-- LIST -->
-<div id="list" class="hidden">
-  <div class="topbar">
-    <div>
-      <div class="count" id="count">0<span>signups</span></div>
+<!-- DASHBOARD -->
+<div id="list" class="wrap hidden">
+  <header>
+    <div class="brand">
+      <img src="mark.png" alt="">
+      <h1>Iron Temple</h1><small>Wachtlijst</small>
     </div>
     <div class="actions">
-      <button class="ghost" id="csv-btn">Download CSV</button>
-      <button class="ghost" id="signout-btn">Sign out</button>
+      <button class="link" id="refresh-btn">Vernieuwen</button>
+      <button class="link" id="signout-btn">Uitloggen</button>
+    </div>
+  </header>
+
+  <p class="msg" id="list-msg" role="status"></p>
+
+  <section class="figures" aria-label="Cijfers">
+    <div class="total"><div class="num" id="s-total">0</div><div class="lbl">Op de wachtlijst</div></div>
+    <div class="figure"><div class="num" id="s-week">0</div><div class="lbl">Deze week</div></div>
+    <div class="figure"><div class="num" id="s-named">0</div><div class="lbl">Met voornaam</div></div>
+    <div class="figure"><div class="num" id="s-nl">0</div><div class="lbl">NL</div></div>
+    <div class="figure"><div class="num" id="s-en">0</div><div class="lbl">EN</div></div>
+    <div class="figure"><div class="num" id="s-fr">0</div><div class="lbl">FR</div></div>
+  </section>
+
+  <section class="chart" aria-label="Inschrijvingen per week">
+    <p class="lbl">Per week, laatste 12 weken</p>
+    <div class="bars" id="bars"></div>
+    <div class="bar-labels" id="bar-labels"></div>
+  </section>
+
+  <div class="toolbar">
+    <div class="filters">
+      <input type="search" id="search" placeholder="Zoek op naam of e-mail" aria-label="Zoeken">
+      <button class="tab" data-filter="all" aria-pressed="true">Alle</button>
+      <button class="tab" data-filter="nl" aria-pressed="false">NL</button>
+      <button class="tab" data-filter="en" aria-pressed="false">EN</button>
+      <button class="tab" data-filter="fr" aria-pressed="false">FR</button>
+      <button class="tab" data-filter="noname" aria-pressed="false">Zonder voornaam</button>
+    </div>
+    <div class="actions">
+      <button class="link" id="copy-btn">Kopieer e-mails</button>
+      <button class="primary" id="csv-btn">Download voor Brevo</button>
     </div>
   </div>
-  <p class="msg" id="list-msg"></p>
+
+  <p class="result-count" id="result-count"></p>
   <table>
-    <thead><tr><th>First name</th><th>Email</th><th>Lang</th><th>Source</th><th>Signed up</th></tr></thead>
+    <thead><tr><th>Voornaam</th><th>E-mail</th><th>Taal</th><th>Ingeschreven</th><th></th></tr></thead>
     <tbody id="rows"></tbody>
   </table>
+  <p class="empty hidden" id="empty">Geen inschrijvingen gevonden.</p>
+
+  <div class="help">
+    <p><strong>Mailen naar de lijst.</strong> Kies eventueel een taal, klik op Download voor Brevo en importeer het bestand in Brevo. De kolommen heten al EMAIL, FIRSTNAME en LANGUAGE, dus Brevo herkent ze meteen. Je downloadt wat je op dat moment ziet.</p>
+    <p><strong>Zonder voornaam</strong> zijn mensen van de eerste wachtlijst, van voor er een naamveld was. Zorg dat je begroeting ook zonder naam werkt.</p>
+    <p><strong>Iemand wil van de lijst?</strong> Stuur het e-mailadres door naar Matthias.</p>
+  </div>
 </div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-  // [Owner: same two values as index.html. The anon key is safe here, RLS protects the data]
+  // Same two values as index.html. The anon key is safe here: RLS decides who can read the list.
   const SUPABASE_URL = 'https://kvnfsoofioqqqsrquqay.supabase.co';
   const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt2bmZzb29maW9xcXFzcnF1cWF5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODExNjIxOTUsImV4cCI6MjA5NjczODE5NX0.P-5mti5mv5jKkcJEukO0VW9Y3E0LFlnhlEXwAlc9BP4';
 
   const client = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
   const $ = (id) => document.getElementById(id);
-  const loginView = $('login'), listView = $('list');
+  const DAY = 86400000;
 
   function show(view) {
-    loginView.classList.toggle('hidden', view !== 'login');
-    listView.classList.toggle('hidden', view !== 'list');
+    $('login').classList.toggle('hidden', view !== 'login');
+    $('list').classList.toggle('hidden', view !== 'list');
   }
   function setMsg(el, text, type) {
     el.textContent = text;
     el.className = 'msg' + (type ? ' ' + type : '');
   }
+  let toastTimer;
+  function toast(text) {
+    const t = $('toast');
+    t.textContent = text;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c =>
+      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
 
-  // Send magic link
-  $('send-btn').addEventListener('click', async () => {
+  // Login
+  async function sendLink() {
     const email = $('email').value.trim().toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-      setMsg($('login-msg'), 'Enter a valid email address.', 'error');
+      setMsg($('login-msg'), 'Dat e-mailadres klopt niet.', 'error');
       return;
     }
     $('send-btn').disabled = true;
     setMsg($('login-msg'), '');
-    const redirect = window.location.origin + window.location.pathname;
     const { error } = await client.auth.signInWithOtp({
       email,
-      options: { emailRedirectTo: redirect }
+      options: { emailRedirectTo: window.location.origin + window.location.pathname }
     });
     $('send-btn').disabled = false;
-    if (error) {
-      setMsg($('login-msg'), 'Could not send link. Try again.', 'error');
-    } else {
-      setMsg($('login-msg'), 'Check your inbox for the login link.', 'ok');
-    }
-  });
+    if (error) setMsg($('login-msg'), 'De link kon niet verstuurd worden. Probeer het zo opnieuw.', 'error');
+    else setMsg($('login-msg'), 'Check je mailbox (en je spam) voor de loginlink.', 'ok');
+  }
+  $('send-btn').addEventListener('click', sendLink);
+  $('email').addEventListener('keydown', e => { if (e.key === 'Enter') sendLink(); });
 
   $('signout-btn').addEventListener('click', async () => {
     await client.auth.signOut();
     show('login');
   });
+  $('refresh-btn').addEventListener('click', () => loadList(true));
 
-  // Load the list
-  let currentRows = [];
-  async function loadList() {
+  // Data
+  let allRows = [];
+  let filter = 'all';
+  let query = '';
+
+  async function loadList(manual) {
     setMsg($('list-msg'), '');
     const { data, error } = await client
       .from('waitlist')
       .select('first_name, email, locale, source, created_at')
       .order('created_at', { ascending: false });
     if (error) {
-      setMsg($('list-msg'), 'Could not load the list. Your account may not have access.', 'error');
-      $('count').firstChild.textContent = '0';
-      return;
+      setMsg($('list-msg'), 'De lijst kon niet geladen worden. Mogelijk heeft dit account geen toegang.', 'error');
+      allRows = [];
+    } else {
+      allRows = data || [];
+      if (manual) toast('Lijst bijgewerkt');
     }
-    currentRows = data || [];
-    $('count').firstChild.textContent = currentRows.length;
-    const tbody = $('rows');
-    tbody.innerHTML = '';
-    currentRows.forEach(r => {
-      const tr = document.createElement('tr');
-      const d = new Date(r.created_at);
-      const date = d.toLocaleDateString('en-GB') + ' ' +
-        d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-      tr.innerHTML =
-        '<td>' + escapeHtml(r.first_name || '') + '</td>' +
-        '<td>' + escapeHtml(r.email) + '</td>' +
-        '<td class="mono">' + escapeHtml(r.locale || '') + '</td>' +
-        '<td class="mono">' + escapeHtml(r.source || '') + '</td>' +
-        '<td class="mono">' + date + '</td>';
-      tbody.appendChild(tr);
+    renderStats();
+    renderChart();
+    renderTable();
+  }
+
+  function renderStats() {
+    const now = Date.now();
+    $('s-total').textContent = allRows.length;
+    const monday = startOfWeek(new Date()).getTime();
+    $('s-week').textContent = allRows.filter(r => new Date(r.created_at).getTime() >= monday).length;
+    $('s-named').textContent = allRows.filter(r => r.first_name).length;
+    ['nl', 'en', 'fr'].forEach(l => {
+      $('s-' + l).textContent = allRows.filter(r => r.locale === l).length;
     });
   }
 
-  function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, c =>
-      ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  function startOfWeek(d) {
+    const x = new Date(d);
+    x.setHours(0, 0, 0, 0);
+    x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); // Monday
+    return x;
   }
 
-  // CSV export
-  $('csv-btn').addEventListener('click', () => {
-    if (!currentRows.length) return;
-    const esc = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-    const lines = ['first_name,email,locale,source,created_at'];
-    currentRows.forEach(r => lines.push([r.first_name, r.email, r.locale, r.source, r.created_at].map(esc).join(',')));
-    const blob = new Blob([lines.join('\n')], { type: 'text/csv' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'iron-temple-waitlist-' + new Date().toISOString().slice(0,10) + '.csv';
-    a.click();
-    URL.revokeObjectURL(a.href);
+  function renderChart() {
+    const weeks = [];
+    const thisWeek = startOfWeek(new Date());
+    for (let i = 11; i >= 0; i--) {
+      const start = new Date(thisWeek);
+      start.setDate(start.getDate() - i * 7);
+      weeks.push({ start, count: 0 });
+    }
+    allRows.forEach(r => {
+      const ws = startOfWeek(new Date(r.created_at)).getTime();
+      const w = weeks.find(x => x.start.getTime() === ws);
+      if (w) w.count++;
+    });
+    const max = Math.max(1, ...weeks.map(w => w.count));
+    $('bars').innerHTML = weeks.map(w =>
+      '<div class="bar' + (w.count ? '' : ' zero') + '" style="height:' + Math.max(2, (w.count / max) * 100) + '%" title="' +
+      w.count + ' in de week van ' + w.start.toLocaleDateString('nl-BE', { day: 'numeric', month: 'long' }) + '"></div>').join('');
+    $('bar-labels').innerHTML = weeks.map(w =>
+      '<span>' + w.start.toLocaleDateString('nl-BE', { day: 'numeric', month: 'short' }) + '</span>').join('');
+  }
+
+  function visibleRows() {
+    const q = query.trim().toLowerCase();
+    return allRows.filter(r => {
+      if (filter === 'noname' && r.first_name) return false;
+      if (['nl', 'en', 'fr'].includes(filter) && r.locale !== filter) return false;
+      if (q && !((r.first_name || '').toLowerCase().includes(q) || r.email.toLowerCase().includes(q))) return false;
+      return true;
+    });
+  }
+
+  function relative(d) {
+    const days = Math.floor((startOfDay(new Date()) - startOfDay(d)) / DAY);
+    if (days <= 0) return 'Vandaag, ' + d.toLocaleTimeString('nl-BE', { hour: '2-digit', minute: '2-digit' });
+    if (days === 1) return 'Gisteren';
+    if (days < 7) return days + ' dagen geleden';
+    return d.toLocaleDateString('nl-BE', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+  function startOfDay(d) { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; }
+
+  function renderTable() {
+    const rows = visibleRows();
+    const total = allRows.length;
+    $('result-count').textContent = rows.length === total
+      ? total + (total === 1 ? ' inschrijving' : ' inschrijvingen')
+      : rows.length + ' van ' + total + ' getoond';
+    $('empty').classList.toggle('hidden', rows.length > 0);
+    $('csv-btn').textContent = 'Download voor Brevo';
+    $('rows').innerHTML = rows.map(r => {
+      const d = new Date(r.created_at);
+      const name = r.first_name
+        ? '<td>' + escapeHtml(r.first_name) + '</td>'
+        : '<td class="noname">geen naam</td>';
+      const lang = r.locale
+        ? escapeHtml(r.locale.toUpperCase())
+        : '<span class="old">eerste lijst</span>';
+      return '<tr>' + name +
+        '<td class="mail">' + escapeHtml(r.email) + '</td>' +
+        '<td class="lang">' + lang + '</td>' +
+        '<td class="when" title="' + d.toLocaleString('nl-BE') + '">' + relative(d) + '</td>' +
+        '<td class="act"><button class="copy" data-copy="' + escapeHtml(r.email) + '">Kopieer</button></td>' +
+        '</tr>';
+    }).join('');
+  }
+
+  // Filters and search
+  document.querySelectorAll('.tab').forEach(c => c.addEventListener('click', () => {
+    filter = c.dataset.filter;
+    document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-pressed', String(x === c)));
+    renderTable();
+  }));
+  $('search').addEventListener('input', e => { query = e.target.value; renderTable(); });
+
+  // Copy
+  async function copyText(text, done) {
+    try {
+      await navigator.clipboard.writeText(text);
+      toast(done);
+    } catch (e) {
+      window.prompt('Kopieer met Ctrl+C:', text);
+    }
+  }
+  $('rows').addEventListener('click', e => {
+    const b = e.target.closest('[data-copy]');
+    if (b) copyText(b.dataset.copy, 'E-mailadres gekopieerd');
+  });
+  $('copy-btn').addEventListener('click', () => {
+    const rows = visibleRows();
+    if (!rows.length) return;
+    copyText(rows.map(r => r.email).join(', '), rows.length + ' e-mailadressen gekopieerd');
   });
 
-  // Auth state: the JS client auto-consumes the magic-link token from the URL
+  // Export in Brevo's import format, following the active filter
+  $('csv-btn').addEventListener('click', () => {
+    const rows = visibleRows();
+    if (!rows.length) return;
+    const esc = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+    const lines = ['EMAIL,FIRSTNAME,LANGUAGE,SIGNUP_DATE,SOURCE'];
+    rows.forEach(r => lines.push([
+      r.email, r.first_name, (r.locale || '').toUpperCase(),
+      new Date(r.created_at).toISOString().slice(0, 10), r.source
+    ].map(esc).join(',')));
+    // BOM so accents (é, ë) open correctly in Excel too
+    const blob = new Blob(['﻿' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    const suffix = filter === 'all' ? '' : '-' + filter;
+    a.download = 'iron-temple-wachtlijst' + suffix + '-' + new Date().toISOString().slice(0, 10) + '.csv';
+    a.click();
+    URL.revokeObjectURL(a.href);
+    toast(rows.length + ' inschrijvingen gedownload');
+  });
+
+  // Auth: the client picks up the magic-link token from the URL by itself
   client.auth.onAuthStateChange((_event, session) => {
     if (session) {
-      // clean tokens from the URL bar
       history.replaceState(null, '', window.location.origin + window.location.pathname);
       show('list');
       loadList();
@@ -223,11 +438,9 @@
       show('login');
     }
   });
-
-  // Initial check (in case a session already exists)
   client.auth.getSession().then(({ data }) => {
     if (data.session) { show('list'); loadList(); }
-    else { show('login'); }
+    else show('login');
   });
 </script>
 </body>
