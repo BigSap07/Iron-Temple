@@ -197,7 +197,7 @@
     </div>
     <div class="actions">
       <button class="link" id="copy-btn">Kopieer e-mails</button>
-      <button class="primary" id="csv-btn">Download voor Brevo</button>
+      <button class="primary" id="csv-btn">Download lijst</button>
     </div>
   </div>
 
@@ -209,8 +209,8 @@
   <p class="empty hidden" id="empty">Geen inschrijvingen gevonden.</p>
 
   <div class="help">
-    <p><strong>Mailen naar de lijst.</strong> Kies eventueel een taal, klik op Download voor Brevo en importeer het bestand in Brevo. De kolommen heten al EMAIL, FIRSTNAME en LANGUAGE, dus Brevo herkent ze meteen. Je downloadt wat je op dat moment ziet.</p>
-    <p><strong>Zonder voornaam</strong> zijn mensen van de eerste wachtlijst, van voor er een naamveld was. Zorg dat je begroeting ook zonder naam werkt.</p>
+    <p><strong>Download lijst</strong> geeft je een bestand met de inschrijvingen die je op dat moment ziet. Kies eerst een taal als je enkel die mensen wil.</p>
+    <p><strong>Zonder voornaam</strong> zijn mensen van de eerste wachtlijst, van voor er een naamveld was.</p>
     <p><strong>Iemand wil van de lijst?</strong> Stuur het e-mailadres door naar Matthias.</p>
   </div>
 </div>
@@ -362,7 +362,7 @@
       ? total + (total === 1 ? ' inschrijving' : ' inschrijvingen')
       : rows.length + ' van ' + total + ' getoond';
     $('empty').classList.toggle('hidden', rows.length > 0);
-    $('csv-btn').textContent = 'Download voor Brevo';
+    $('csv-btn').textContent = 'Download lijst';
     $('rows').innerHTML = rows.map(r => {
       const d = new Date(r.created_at);
       const name = r.first_name
@@ -407,7 +407,7 @@
     copyText(rows.map(r => r.email).join(', '), rows.length + ' e-mailadressen gekopieerd');
   });
 
-  // Export in Brevo's import format, following the active filter
+  // CSV export of the current view (column names import cleanly into most mail tools)
   $('csv-btn').addEventListener('click', () => {
     const rows = visibleRows();
     if (!rows.length) return;
