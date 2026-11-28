@@ -109,7 +109,7 @@
   </div>
   <p class="msg" id="list-msg"></p>
   <table>
-    <thead><tr><th>Email</th><th>Source</th><th>Signed up</th></tr></thead>
+    <thead><tr><th>First name</th><th>Email</th><th>Source</th><th>Signed up</th></tr></thead>
     <tbody id="rows"></tbody>
   </table>
 </div>
@@ -167,7 +167,7 @@
     setMsg($('list-msg'), '');
     const { data, error } = await client
       .from('waitlist')
-      .select('email, source, created_at')
+      .select('first_name, email, source, created_at')
       .order('created_at', { ascending: false });
     if (error) {
       setMsg($('list-msg'), 'Could not load the list. Your account may not have access.', 'error');
@@ -184,6 +184,7 @@
       const date = d.toLocaleDateString('en-GB') + ' ' +
         d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
       tr.innerHTML =
+        '<td>' + escapeHtml(r.first_name || '') + '</td>' +
         '<td>' + escapeHtml(r.email) + '</td>' +
         '<td class="mono">' + escapeHtml(r.source || '') + '</td>' +
         '<td class="mono">' + date + '</td>';
@@ -200,8 +201,8 @@
   $('csv-btn').addEventListener('click', () => {
     if (!currentRows.length) return;
     const esc = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-    const lines = ['email,source,created_at'];
-    currentRows.forEach(r => lines.push([r.email, r.source, r.created_at].map(esc).join(',')));
+    const lines = ['first_name,email,source,created_at'];
+    currentRows.forEach(r => lines.push([r.first_name, r.email, r.source, r.created_at].map(esc).join(',')));
     const blob = new Blob([lines.join('\n')], { type: 'text/csv' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);

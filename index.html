@@ -219,7 +219,8 @@
   .field-row:focus-within {
     border-color: var(--brass);
   }
-  input[type="email"] {
+  .field-row + .field-label { margin-top: 1rem; }
+  input[type="email"], input[type="text"].name-input {
     flex: 1;
     min-width: 0;
     background: transparent;
@@ -230,10 +231,10 @@
     font-size: 0.95rem;
     padding: 0.95rem 1.1rem;
   }
-  input[type="email"]::placeholder {
+  input[type="email"]::placeholder, .name-input::placeholder {
     color: var(--text-faint);
   }
-  input[type="email"]:focus-visible {
+  input[type="email"]:focus-visible, .name-input:focus-visible {
     outline: 2px solid var(--brass);
     outline-offset: -2px;
   }
@@ -453,6 +454,10 @@
     <p class="eyebrow fade fade-3">Opening soon</p>
 
     <div class="waitlist fade fade-4">
+      <label class="field-label" for="first-name">First name</label>
+      <div class="field-row">
+        <input type="text" id="first-name" name="first_name" class="name-input" placeholder="Your first name" autocomplete="given-name" maxlength="50" spellcheck="false">
+      </div>
       <label class="field-label" for="email">Email</label>
       <div class="field-row">
         <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" spellcheck="false">
@@ -461,8 +466,8 @@
       <!-- Honeypot: hidden from humans, bots fill it and get silently rejected -->
       <input type="text" id="company" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
-      <p class="microcopy">No spam. One email when the doors open.</p>
-      <p class="consent">By joining you agree we store your email to notify you at launch. Nothing else, no sharing. Contact info@irontemple.be to be removed.</p>
+      <p class="microcopy">No spam. Only updates on the build, the presale and the opening.</p>
+      <p class="consent">By joining you agree we store your first name and email to send you updates about the opening of Iron Temple. Nothing else, no sharing. Every email has an unsubscribe link, or contact info@irontemple.be to be removed.</p>
     </div>
   </div>
 
@@ -523,9 +528,11 @@
   const SUPABASE_URL = 'https://kvnfsoofioqqqsrquqay.supabase.co';        // e.g. https://xxxx.supabase.co
   const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt2bmZzb29maW9xcXFzcnF1cWF5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODExNjIxOTUsImV4cCI6MjA5NjczODE5NX0.P-5mti5mv5jKkcJEukO0VW9Y3E0LFlnhlEXwAlc9BP4';
 
-  const SOURCE = 'iron-temple-prelaunch';
+  // v2: signups that gave a first name and agreed to update mails
+  const SOURCE = 'iron-temple-prelaunch-v2';
 
   const input = document.getElementById('email');
+  const nameInput = document.getElementById('first-name');
   const btn = document.getElementById('join-btn');
   const msg = document.getElementById('form-message');
 
@@ -548,6 +555,13 @@
     }
 
     const email = input.value.trim().toLowerCase();
+    const firstName = nameInput.value.trim().replace(/\s+/g, ' ');
+
+    if (firstName.length < 1) {
+      setMessage('Enter your first name.', 'error');
+      nameInput.focus();
+      return;
+    }
 
     if (!isValidEmail(email)) {
       setMessage('Enter a valid email address.', 'error');
@@ -567,12 +581,13 @@
           'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
           'Prefer': 'return=minimal'
         },
-        body: JSON.stringify({ email: email, source: SOURCE })
+        body: JSON.stringify({ email: email, first_name: firstName, source: SOURCE })
       });
 
       if (res.status === 201) {
-        setMessage('You are on the list.', 'success');
+        setMessage('You are on the list, ' + firstName + '.', 'success');
         input.value = '';
+        nameInput.value = '';
       } else if (res.status === 409) {
         setMessage('This email is already on the list.', 'success');
       } else {
@@ -586,8 +601,10 @@
   }
 
   btn.addEventListener('click', submit);
-  input.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') submit();
+  [input, nameInput].forEach(function (el) {
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') submit();
+    });
   });
 </script>
 
