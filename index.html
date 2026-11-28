@@ -463,8 +463,6 @@
         <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" spellcheck="false">
         <button type="button" id="join-btn">Join the waitlist</button>
       </div>
-      <!-- Honeypot: hidden from humans, bots fill it and get silently rejected -->
-      <input type="text" id="hp-check" name="hp_check" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
       <p class="microcopy">No spam. Only updates on the build, the presale and the opening.</p>
       <p class="consent">By joining you agree we store your first name and email to send you updates about the opening of Iron Temple. Nothing else, no sharing. Every email has an unsubscribe link, or contact info@irontemple.be to be removed.</p>
@@ -535,6 +533,7 @@
   const nameInput = document.getElementById('first-name');
   const btn = document.getElementById('join-btn');
   const msg = document.getElementById('form-message');
+  const LOADED_AT = Date.now();
 
   function setMessage(text, type) {
     msg.textContent = text;
@@ -546,9 +545,10 @@
   }
 
   async function submit() {
-    // Honeypot: real users never see or fill this. If it has a value, it's a bot.
-    // Show a fake success so the bot thinks it worked and moves on.
-    if (document.getElementById('hp-check').value !== '') {
+    // Time trap: a person needs more than 2 seconds to type a name and email.
+    // A faster submit is a bot; show a fake success so it moves on.
+    // (Replaces the hidden-field honeypot, which browser autofill kept filling.)
+    if (Date.now() - LOADED_AT < 2000) {
       setMessage('You are on the list.', 'success');
       input.value = '';
       return;
