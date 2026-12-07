@@ -789,22 +789,25 @@
     setMessage('');
 
     try {
-      const res = await fetch(SUPABASE_URL + '/rest/v1/waitlist', {
+      // join_waitlist: inserts a new signup, or adds the first name to an
+      // existing address that has none yet (people from the first list).
+      // Returns 'created', 'updated' or 'exists'.
+      const res = await fetch(SUPABASE_URL + '/rest/v1/rpc/join_waitlist', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'apikey': SUPABASE_ANON_KEY,
-          'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
-          'Prefer': 'return=minimal'
+          'Authorization': 'Bearer ' + SUPABASE_ANON_KEY
         },
-        body: JSON.stringify({ email: email, first_name: firstName, locale: lang, source: SOURCE })
+        body: JSON.stringify({ p_email: email, p_first_name: firstName, p_locale: lang, p_source: SOURCE })
       });
+      const result = res.ok ? await res.json() : null;
 
-      if (res.status === 201) {
+      if (result === 'created' || result === 'updated') {
         setMessage(T.ok(firstName), 'success');
         input.value = '';
         nameInput.value = '';
-      } else if (res.status === 409) {
+      } else if (result === 'exists') {
         setMessage(T.dup, 'success');
       } else {
         setMessage(T.fail, 'error');
