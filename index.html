@@ -273,6 +273,12 @@
   }
   .form-message.error { color: #C97B6B; }
   .form-message.success { color: var(--brass-bright); }
+  .form-message .suggest {
+    background: none; border: none; padding: 0; clip-path: none;
+    font: inherit; letter-spacing: 0; text-transform: none;
+    color: var(--brass-bright); text-decoration: underline; cursor: pointer;
+  }
+  .form-message .suggest:hover { background: none; color: var(--text); }
 
   .microcopy {
     margin-top: 0.2rem;
@@ -596,6 +602,7 @@
       dup: 'Dit e-mailadres staat al op de lijst.',
       noName: 'Vul je voornaam in.',
       badEmail: 'Dat e-mailadres klopt niet.',
+      didYouMean: ['Bedoel je ', '? Klik om aan te passen, of schrijf je opnieuw in om het zo te houden.'],
       fail: 'Er liep iets mis. Probeer het zo nog eens.',
       offline: 'Geen verbinding. Check je internet en probeer opnieuw.'
     },
@@ -615,6 +622,7 @@
       dup: 'This email is already on the list.',
       noName: 'Enter your first name.',
       badEmail: 'Enter a valid email address.',
+      didYouMean: ['Did you mean ', '? Tap to fix it, or join again to keep it as it is.'],
       fail: 'Something went wrong. Try again in a moment.',
       offline: 'No connection. Check your network and try again.'
     },
@@ -634,6 +642,7 @@
       dup: 'Cette adresse est déjà sur la liste.',
       noName: 'Indique ton prénom.',
       badEmail: 'Cette adresse e-mail n\'est pas valide.',
+      didYouMean: ['Tu voulais dire ', ' ? Clique pour corriger, ou inscris-toi à nouveau pour la garder telle quelle.'],
       fail: 'Un souci est survenu. Réessaie dans un instant.',
       offline: 'Pas de connexion. Vérifie ton réseau et réessaie.'
     }
@@ -689,6 +698,61 @@
     return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
   }
 
+  // Typo check on the domain: "gmaim.com" or "hotmial.be" gets a suggestion
+  // before it lands on the list. Known domains are never flagged.
+  const KNOWN_DOMAINS = [
+    'gmail.com', 'googlemail.com', 'hotmail.com', 'hotmail.be', 'hotmail.nl', 'hotmail.fr', 'hotmail.de',
+    'outlook.com', 'outlook.be', 'outlook.nl', 'outlook.fr', 'outlook.de', 'live.be', 'live.com', 'live.nl',
+    'live.fr', 'msn.com', 'icloud.com', 'me.com', 'mac.com', 'yahoo.com', 'yahoo.fr', 'telenet.be',
+    'proximus.be', 'skynet.be', 'scarlet.be', 'edpnet.be', 'ziggo.nl', 'kpnmail.nl', 'gmx.de', 'gmx.com',
+    'web.de', 'orange.fr', 'free.fr', 'protonmail.com', 'proton.me'
+  ];
+
+  function distance(a, b) {
+    const d = [];
+    for (let i = 0; i <= a.length; i++) d[i] = [i];
+    for (let j = 1; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) {
+      for (let j = 1; j <= b.length; j++) {
+        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1,
+          d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+          d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1); // swapped letters
+        }
+      }
+    }
+    return d[a.length][b.length];
+  }
+
+  function suggestEmail(email) {
+    const at = email.lastIndexOf('@');
+    const domain = email.slice(at + 1);
+    if (KNOWN_DOMAINS.includes(domain)) return null;
+    let best = null, bestDist = 3;
+    KNOWN_DOMAINS.forEach(function (k) {
+      const dist = distance(domain, k);
+      if (dist < bestDist) { best = k; bestDist = dist; }
+    });
+    return best && bestDist <= 2 ? email.slice(0, at + 1) + best : null;
+  }
+
+  let confirmedEmail = null; // a flagged address the person chose to keep
+
+  function showSuggestion(suggestion) {
+    msg.className = 'form-message error';
+    msg.textContent = '';
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'suggest';
+    b.textContent = suggestion;
+    b.addEventListener('click', function () {
+      input.value = suggestion;
+      setMessage('');
+      input.focus();
+    });
+    msg.append(T.didYouMean[0], b, T.didYouMean[1]);
+  }
+
   async function submit() {
     // Time trap: a person needs more than 2 seconds to type a name and email.
     // A faster submit is a bot; show a fake success so it moves on.
@@ -711,6 +775,13 @@
     if (!isValidEmail(email)) {
       setMessage(T.badEmail, 'error');
       input.focus();
+      return;
+    }
+
+    const suggestion = suggestEmail(email);
+    if (suggestion && confirmedEmail !== email) {
+      confirmedEmail = email; // a second submit with the same address keeps it
+      showSuggestion(suggestion);
       return;
     }
 
